@@ -255,7 +255,7 @@ table.rt{border-collapse:separate;border-spacing:0;min-width:920px;width:100%;fo
 @media (max-width:700px){.rwrap{height:calc(100vh - 170px);height:calc(100dvh - 170px)}}
 .ver{padding:6px 12px 4px;margin-top:4px;border-top:1px solid var(--line);font-size:11px;color:var(--mute)}
 .rwrap{-webkit-overflow-scrolling:touch}
-.in{width:calc(var(--lw,160px) + var(--n,7)*var(--dw,108px))}
+#cal.in{width:calc(var(--lw,160px) + var(--n,7)*var(--dw,108px))}
 .row{grid-template-columns:var(--lw,160px) calc(var(--n,7)*var(--dw,108px))}
 .track,.cells,.bars{grid-template-columns:repeat(var(--n,7),var(--dw,108px))}
 .track,.utrack{background:repeating-linear-gradient(90deg,transparent 0 calc(var(--dw,108px) - 1px),var(--line) calc(var(--dw,108px) - 1px) var(--dw,108px))}
@@ -273,6 +273,13 @@ table.rt{border-collapse:separate;border-spacing:0;min-width:920px;width:100%;fo
 input,select,textarea{font-size:16px}
 .pop input[type=date]{width:150px}
 .pop input[type=number]{width:60px}
+}
+/* 幅320px前後の小さなスマホ用 / very small phones */
+@media (max-width:340px){
+.tile{width:54px}
+.tiles{grid-template-columns:repeat(3,54px)}
+.tiles.one{grid-template-columns:54px}
+.stat.day{width:0;min-width:100%}
 }
 </style>
 
