@@ -539,7 +539,7 @@ function render(){
   TYPES.forEach(y=>$('#t'+y.k).value=st.cages[y.k]);$('#tb').value=st.bottles;
   if(pending){refreshPop();$('#pL').focus()}else if(addingUser)$('#un').focus();
 }
-const dw=()=>matchMedia('(max-width:700px)').matches?64:108,lw=()=>matchMedia('(max-width:700px)').matches?84:160;
+const dw=()=>matchMedia('(max-width:700px)').matches?48:108,lw=()=>matchMedia('(max-width:700px)').matches?84:160;
 function updateTitle(){
   const c=$('.cal');if(!ds.length)return;
   const vi=Math.max(0,Math.min(N-1,Math.floor(c.scrollLeft/dw()))),vis=Math.max(1,Math.floor((c.clientWidth-lw())/dw())),
@@ -701,8 +701,9 @@ function confirmUser(){
   st.users.push(u);addingUser=false;render();
   run(sb.from(T.us).insert(u));
 }
-$('#prev').onclick=()=>{pending=null;render();$('.cal').scrollBy({left:-7*dw(),behavior:'smooth'})};
-$('#next').onclick=()=>{pending=null;render();$('.cal').scrollBy({left:7*dw(),behavior:'smooth'})};
+const pageDays=()=>matchMedia('(max-width:700px)').matches?Math.max(1,Math.floor(($('.cal').clientWidth-lw())/dw())):7; /* スマホは見えている日数ぶん移動 / on phones move by the visible days */
+$('#prev').onclick=()=>{pending=null;render();$('.cal').scrollBy({left:-pageDays()*dw(),behavior:'smooth'})};
+$('#next').onclick=()=>{pending=null;render();$('.cal').scrollBy({left:pageDays()*dw(),behavior:'smooth'})};
 $('#today').onclick=()=>{selDay=null;pending=null;render();scrollToDay(fmt(new Date()),true)};
 TYPES.forEach(y=>{$('#t'+y.k).onchange=()=>{
   if(!ready()){render();return}
